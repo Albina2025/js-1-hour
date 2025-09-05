@@ -1,0 +1,28 @@
+const person = {
+    firstName: 'Vladilen',
+    lastName: 'Minin',
+    year: 1993,
+    langs: ['en', 'ru', 'de'],
+    isProgrammer: true,
+    'complex key': 'smth',
+    ['key_' + (1 + 2)]: 42,
+    greet() {
+        console.log('hello prom person')
+    },
+    arrow: () => console.log('arrow', this),
+    info: function () {
+        console.log('My name is', this.firstName) 
+    },
+    notFound: 42,
+}
+
+// person.info()
+delete person.arrow
+const {firstName, lastName, year, notFound = 404} = person
+// console.log(notFound);
+//Object.keys(person).forEach(key => console.log(person[key]))
+
+const person2 = {firstName: 'Maxim'}
+
+const bound = person.info.bind(person2)
+bound()
